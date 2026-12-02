@@ -1,0 +1,27 @@
+data:
+  train_path: "data/raw/eng.train"
+  valid_path: "data/raw/eng.testa"
+  test_path: "data/raw/eng.testb"
+  glove_path: "data/embeddings/glove.6B.100d.txt"
+  processed_dir: "data/processed/"
+
+model:
+  word_embed_dim: 100
+  char_embed_dim: 30
+  char_lstm_hidden_dim: 50
+  hidden_dim: 256
+  num_layers: 2
+  dropout: 0.5
+  use_crf: true
+
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  epochs: 20
+  device: "cuda" # Tự động fallback về "cpu" nếu không có GPU
+  checkpoint_dir: "checkpoints/"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
